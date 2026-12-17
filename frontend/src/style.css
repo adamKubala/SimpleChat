@@ -19,6 +19,7 @@
 body {
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(52, 70, 145, 0.19), transparent 58%),
@@ -32,6 +33,7 @@ input {
 
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
   padding: 32px 20px;
@@ -298,14 +300,83 @@ kbd {
   }
 
   .chat-header {
-    padding: 19px 20px;
+    min-height: 72px;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
   }
 
   .messages {
-    padding: 18px 20px;
+    padding: 14px 16px;
   }
 
   .composer {
     padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .composer-field {
+    grid-template-columns: 112px minmax(0, 1fr) 44px;
+    min-height: 56px;
+  }
+
+  .composer-field input {
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .composer-field button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hint {
+    text-align: center;
+  }
+
+  .message {
+    gap: 10px;
+  }
+
+  .message-content p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .composer {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .composer-field {
+    grid-template-columns: minmax(88px, 0.8fr) minmax(0, 1.2fr) 44px;
+  }
+
+  .connection {
+    font-size: 11px;
+  }
+
+  .hint {
+    font-size: 9px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .chat-header {
+    min-height: 58px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .messages {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .composer {
+    padding-top: 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .hint {
+    display: none;
   }
 }
